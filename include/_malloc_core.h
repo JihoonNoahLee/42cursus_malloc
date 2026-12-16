@@ -6,12 +6,12 @@
 /*   By: jihoolee <jihoolee@student.42SEOUL.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/23 10:27:34 by jihoolee          #+#    #+#             */
-/*   Updated: 2025/08/24 22:36:52 by jihoolee         ###   ########.fr       */
+/*   Updated: 2026/12/17 00:29:27 by jihoolee         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef __MALLOC_CORE_H
-# define __MALLOC_CORE_H
+#ifndef _MALLOC_CORE_H
+# define _MALLOC_CORE_H
 
 # include <unistd.h>
 # include <sys/mman.h>
@@ -72,36 +72,40 @@ typedef struct s_heap
 	t_pool_header	*large_pool;
 }	t_heap;
 
-enum e_mem_type	_get_mem_type(size_t size);
-
 // __find_next_available.c
 t_pool_header		*__find_next_available_pool(t_pool_header *pool,
-												size_t size);
+							size_t size);
 t_block_header		*___find_next_available_block(t_pool_header *block,
-													size_t size);
+							size_t size);
 
 // _allocate.c
 void				*_allocate_tiny(t_heap *const p_heap, size_t size);
 void				*_allocate_small(t_heap *const p_heap, size_t size);
 void				*_allocate_large(t_heap *const p_heap, size_t size);
 
+// _free_block.c
+void				_free_block(t_block_header *block, t_pool_header *pool);
+
+// _get_allocated_bytes.c
+size_t				_get_allocated_bytes(const t_pool_header *pool);
+
+// _get_mem_type.c
+enum e_mem_type		_get_mem_type(size_t payload_size);
+
 // _get_pool_by_block.c
 t_pool_header		*_get_pool_by_block(t_block_header *block,
-										const t_heap g_heap);
+							const t_heap g_heap);
 
 // _free_block.c
 void				_free_block(t_block_header *block, t_pool_header *pool);
 
 // _show_alloc_mem_pool.c
 void				_show_alloc_mem_pool(const t_pool_header *pool,
-											enum e_mem_type type);
+							enum e_mem_type type);
 
 // _pool_traversal.c
 const t_pool_header	*_get_next_min_pool(const t_heap g_heap,
-										const t_pool_header *curr_min);
+							const t_pool_header *curr_min);
 const t_pool_header	*_get_last_pool_in_heap(const t_heap g_heap);
-
-// _get_allocated_bytes.c
-size_t			_get_allocated_bytes(const t_pool_header *pool);
 
 #endif
