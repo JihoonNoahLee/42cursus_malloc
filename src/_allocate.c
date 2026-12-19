@@ -24,7 +24,8 @@ static t_pool_header	*__append_new_pool(t_pool_header **p_pool_header,
 	new_pool->next = *p_pool_header;
 	new_pool->free_size = pool_size - sizeof(t_pool_header);
 	new_pool->pool_size = pool_size;
-	((t_block_header *)(new_pool + 1))->header = (new_pool->free_size);
+	((t_block_header *)(new_pool + 1))->header
+		= new_pool->free_size - sizeof(t_block_header);
 	*p_pool_header = new_pool;
 	return (new_pool);
 }
@@ -46,7 +47,7 @@ static void	*__append_new_block(t_pool_header *pool, const size_t size)
 	next_block = (t_block_header *)((void *)new_block + padded_block_size);
 	next_block_size
 		= (new_block->header & BLOCK_SIZE_MASK)
-		- (sizeof(t_block_header) + padded_block_size);
+		- padded_block_size;
 	next_block->header = next_block_size;
 	new_block->header = padded_block_payload_size | BLOCK_USED_FLAG;
 	pool->free_size -= padded_block_size;

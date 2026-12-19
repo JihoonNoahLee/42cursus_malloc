@@ -6,7 +6,7 @@
 /*   By: jihoolee <jihoolee@student.42SEOUL.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/15 01:01:28 by jihoolee          #+#    #+#             */
-/*   Updated: 2025/08/25 00:14:41 by jihoolee         ###   ########.fr       */
+/*   Updated: 2025/08/25 00:16:34 by jihoolee         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 static t_heap	g_heap = {0, };
 
-# TODO - test especially on freeing LARGE POOL
+// TODO - test especially on freeing LARGE POOL
 void	free(void *ptr)
 {
 	t_block_header	*block;

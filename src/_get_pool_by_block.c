@@ -6,7 +6,7 @@
 /*   By: jihoolee <jihoolee@student.42SEOUL.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/24 22:07:56 by jihoolee          #+#    #+#             */
-/*   Updated: 2025/08/24 22:34:13 by jihoolee         ###   ########.fr       */
+/*   Updated: 2026/12/17 00:58:22 by jihoolee         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,5 +39,5 @@ t_pool_header	*_get_pool_by_block(t_block_header *block, const t_heap g_heap)
 		return (find_pool_having_block(block, g_heap.small_pool));
 	else
 		return ((t_pool_header *)((void *)block
-			- (sizeof(t_block_header) + sizeof(t_pool_header))));
+			- sizeof(t_pool_header)));
 }

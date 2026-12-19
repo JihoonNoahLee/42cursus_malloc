@@ -6,7 +6,7 @@
 #    By: jihoolee <jihoolee@student.42SEOUL.kr>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/11/15 00:49:18 by jihoolee          #+#    #+#              #
-#    Updated: 2025/08/24 20:11:51 by jihoolee         ###   ########.fr        #
+#    Updated: 2026/12/17 01:23:08 by jihoolee         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -31,9 +31,12 @@ SRC_DIR		=	src
 SRC			=	malloc.c \
 				__find_next_available.c \
 				_allocate.c \
+				_free_block.c \
 				_get_allocated_bytes.c \
 				_get_mem_type.c \
+				_get_pool_by_block.c \
 				_pool_traversal.c \
+				_release_pool.c \
 				_show_alloc_mem_pool.c
 
 OBJ_DIR		=	obj
@@ -42,8 +45,7 @@ OBJS		=	$(addprefix $(OBJ_DIR)/, $(SRC:.c=.o))
 LIBFT_DIR	=	libft
 LIBFT		=	libft.a
 
-TEST_SRC	=	test/test_main.c \
-				test/print_mem.c
+TEST_SRC	=	test/test_main.c
 TEST_OBJ	=	$(TEST_SRC:.c=.o)
 
 
@@ -55,7 +57,7 @@ $(LIB_NAME): $(NAME)
 	ln -sf $(NAME) $(LIB_NAME)
 
 clean:
-	$(RM) $(OBJ_DIR) $(TEST_OBJ)
+	$(RM) $(OBJ_DIR) $(TEST_OBJ) test/print_mem.o test.out
 	make -C $(LIBFT_DIR) clean
 
 fclean: clean

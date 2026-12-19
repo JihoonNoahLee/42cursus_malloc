@@ -6,7 +6,7 @@
 /*   By: jihoolee <jihoolee@student.42SEOUL.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/24 23:18:48 by jihoolee          #+#    #+#             */
-/*   Updated: 2025/08/24 23:50:10 by jihoolee         ###   ########.fr       */
+/*   Updated: 2026/12/17 00:41:33 by jihoolee         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,6 @@ void	__remove_pool_from_heap(t_pool_header *pool,
 
 void	_release_pool(t_pool_header *pool, t_heap *const p_heap)
 {
-	t_pool_header	*pool_head;
-
 	if (pool->pool_size == TINY_POOL_SIZE)
 		__remove_pool_from_heap(pool, &p_heap->tiny_pool);
 	else if (pool->pool_size == SMALL_POOL_SIZE)

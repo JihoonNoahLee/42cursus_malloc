@@ -6,7 +6,7 @@
 /*   By: jihoolee <jihoolee@student.42SEOUL.kr>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/23 10:27:34 by jihoolee          #+#    #+#             */
-/*   Updated: 2026/12/17 00:29:27 by jihoolee         ###   ########.fr       */
+/*   Updated: 2026/12/17 00:38:12 by jihoolee         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,16 +96,17 @@ enum e_mem_type		_get_mem_type(size_t payload_size);
 t_pool_header		*_get_pool_by_block(t_block_header *block,
 							const t_heap g_heap);
 
-// _free_block.c
-void				_free_block(t_block_header *block, t_pool_header *pool);
+// _pool_traversal.c
+const t_pool_header	*_get_next_min_pool(const t_heap g_heap,
+							const t_pool_header *curr_min);
+const t_pool_header	*_get_last_pool_in_heap(const t_heap g_heap);
+
+// _release_pool.c
+void				_release_pool(t_pool_header *pool, t_heap *const p_heap);
 
 // _show_alloc_mem_pool.c
 void				_show_alloc_mem_pool(const t_pool_header *pool,
 							enum e_mem_type type);
 
-// _pool_traversal.c
-const t_pool_header	*_get_next_min_pool(const t_heap g_heap,
-							const t_pool_header *curr_min);
-const t_pool_header	*_get_last_pool_in_heap(const t_heap g_heap);
 
 #endif
